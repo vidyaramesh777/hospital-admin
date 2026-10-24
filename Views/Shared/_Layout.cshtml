@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MediCare Admin</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        @if (Context.Session.GetString("AdminUsername") is not null)
+        {
+            <aside class="sidebar">
+                <a class="brand" asp-controller="Dashboard" asp-action="Index">
+                    <span class="brand-mark">+</span>
+                    <span>MediCare <small>Admin</small></span>
+                </a>
+
+                <nav class="main-nav">
+                    <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    <a asp-controller="Doctors" asp-action="Index">Doctors</a>
+                    <a asp-controller="Bookings" asp-action="Index">Bookings</a>
+                    <a asp-controller="Staff" asp-action="Index">Staff</a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button class="nav-logout" type="submit">Sign out</button>
+                    </form>
+                </div>
+            </aside>
+        }
+
+        <main class="main-content">
+            @if (Context.Session.GetString("AdminUsername") is not null)
+            {
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">Hospital administration</p>
+                        <h1>@ViewData["Title"]</h1>
+                    </div>
+                    <div class="admin-chip">
+                        <span class="avatar">A</span>
+                        <span>@Context.Session.GetString("AdminName")</span>
+                    </div>
+                </header>
+            }
+
+            <div class="page-content">
+                @if (TempData["Success"] is not null)
+                {
+                    <div class="alert success">@TempData["Success"]</div>
+                }
+
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

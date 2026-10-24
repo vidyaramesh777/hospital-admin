@@ -1,0 +1,70 @@
+@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total doctors</span>
+        <strong>@ViewBag.DoctorCount</strong>
+        <span class="stat-note">Registered doctors</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Active staff</span>
+        <strong>@ViewBag.StaffCount</strong>
+        <span class="stat-note">Hospital employees</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Bookings</span>
+        <strong>@ViewBag.BookingCount</strong>
+        <span class="stat-note">All appointments</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Available doctors</span>
+        <strong>@ViewBag.AvailableDoctorCount</strong>
+        <span class="stat-note">Ready for appointments</span>
+    </div>
+</div>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Appointments</p>
+            <h2>Upcoming bookings</h2>
+        </div>
+        <a class="button secondary" asp-controller="Bookings" asp-action="Index">View all</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">No upcoming appointments found.</div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Appointment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var booking in Model)
+                {
+                    <tr>
+                        <td>@booking.PatientName</td>
+                        <td>@booking.Doctor?.FullName</td>
+                        <td>@booking.Department?.Name</td>
+                        <td>@booking.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                        <td><span class="status @booking.Status.ToLowerInvariant()">@booking.Status</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

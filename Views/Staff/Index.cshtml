@@ -1,0 +1,44 @@
+@model IEnumerable<Staff>
+@{
+    ViewData["Title"] = "Staff";
+}
+
+<div class="page-toolbar">
+    <form method="get" class="search-form">
+        <input name="search" value="@ViewBag.Search" placeholder="Search staff..." />
+        <button class="button secondary" type="submit">Search</button>
+    </form>
+    <a class="button primary" asp-action="Create">Add staff</a>
+</div>
+
+<section class="content-card">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Joining date</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var staff in Model)
+            {
+                <tr>
+                    <td><strong>@staff.FullName</strong></td>
+                    <td>@staff.Role</td>
+                    <td>@staff.Phone</td>
+                    <td>@staff.Email</td>
+                    <td>@staff.JoiningDate.ToString("dd MMM yyyy")</td>
+                    <td><span class="status @(staff.IsActive ? "available" : "unavailable")">@(staff.IsActive ? "Active" : "Inactive")</span></td>
+                    <td><a class="table-link" asp-action="Edit" asp-route-id="@staff.StaffId">Edit</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

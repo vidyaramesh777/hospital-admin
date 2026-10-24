@@ -1,0 +1,37 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="login-page">
+    <div class="login-panel">
+        <div class="brand login-brand">
+            <span class="brand-mark">+</span>
+            <span>MediCare <small>Admin</small></span>
+        </div>
+        <p class="eyebrow">Secure access</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage your hospital operations.</p>
+
+        <form asp-action="Login" method="post" class="form-stack">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-field">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" placeholder="Enter username" autocomplete="username" />
+                <span asp-validation-for="Username"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" placeholder="Enter password" autocomplete="current-password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <button class="button primary full-width" type="submit">Sign in</button>
+        </form>
+
+        <p class="login-hint">Demo login: <strong>admin</strong> / <strong>Admin@123</strong></p>
+    </div>
+</div>

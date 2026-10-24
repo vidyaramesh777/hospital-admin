@@ -1,0 +1,67 @@
+@model Booking
+@{
+    ViewData["Title"] = "New booking";
+}
+
+<section class="content-card form-card">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Appointment management</p>
+            <h2>Create booking</h2>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="form-grid">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary full-span"></div>
+
+        <div class="form-field">
+            <label asp-for="PatientName"></label>
+            <input asp-for="PatientName" placeholder="Patient full name" />
+            <span asp-validation-for="PatientName"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="PatientPhone"></label>
+            <input asp-for="PatientPhone" placeholder="Contact number" />
+            <span asp-validation-for="PatientPhone"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="DepartmentId"></label>
+            <select asp-for="DepartmentId" asp-items="ViewBag.Departments">
+                <option value="">Select department</option>
+            </select>
+            <span asp-validation-for="DepartmentId"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="DoctorId"></label>
+            <select asp-for="DoctorId" asp-items="ViewBag.Doctors">
+                <option value="">Select doctor</option>
+            </select>
+            <span asp-validation-for="DoctorId"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="AppointmentDate"></label>
+            <input asp-for="AppointmentDate" type="datetime-local" />
+            <span asp-validation-for="AppointmentDate"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Status"></label>
+            <select asp-for="Status">
+                <option>Scheduled</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+            <span asp-validation-for="Status"></span>
+        </div>
+        <div class="form-field full-span">
+            <label asp-for="Notes"></label>
+            <textarea asp-for="Notes" rows="4" placeholder="Optional notes"></textarea>
+            <span asp-validation-for="Notes"></span>
+        </div>
+
+        <div class="form-actions full-span">
+            <a class="button secondary" asp-action="Index">Cancel</a>
+            <button class="button primary" type="submit">Create booking</button>
+        </div>
+    </form>
+</section>
