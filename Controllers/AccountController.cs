@@ -1,5 +1,4 @@
 using HospitalManagement.Data;
-using HospitalManagement.Services;
 using HospitalManagement.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,12 +8,9 @@ namespace HospitalManagement.Controllers;
 public class AccountController : Controller
 {
     private readonly HospitalDbContext _db;
-    private readonly IPasswordService _passwordService;
-
-    public AccountController(HospitalDbContext db, IPasswordService passwordService)
+    public AccountController(HospitalDbContext db)
     {
         _db = db;
-        _passwordService = passwordService;
     }
 
     [HttpGet]
@@ -33,17 +29,17 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        var admin = await _db.HospitalAdmins
+        var hospital = await _db.Hospitals
             .FirstOrDefaultAsync(x => x.Username == model.Username.Trim());
 
-        if (admin is null || !_passwordService.VerifyPassword(model.Password, admin.PasswordHash))
+        if (hospital is null || hospital.Password != model.Password)
         {
             ModelState.AddModelError(string.Empty, "Invalid username or password.");
             return View(model);
         }
 
-        HttpContext.Session.SetString("AdminUsername", admin.Username);
-        HttpContext.Session.SetString("AdminName", admin.FullName);
+        HttpContext.Session.SetString("AdminUsername", hospital.Username);
+        HttpContext.Session.SetString("AdminName", hospital.HospitalName);
 
         return RedirectToAction("Index", "Dashboard");
     }

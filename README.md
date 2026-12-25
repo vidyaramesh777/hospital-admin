@@ -1,6 +1,6 @@
 # Hospital Management System
 
-A clean ASP.NET Core MVC hospital administration application using C#, Razor Views, custom CSS, Entity Framework Core, and MySQL.
+A clean ASP.NET Core MVC hospital administration application using C#, Razor Views, custom CSS, Entity Framework Core, and Microsoft SQL Server.
 
 ## Features
 
@@ -11,42 +11,36 @@ A clean ASP.NET Core MVC hospital administration application using C#, Razor Vie
 - Appointment management: create, filter, and update status
 - Responsive hospital admin UI
 - Password hashing using PBKDF2
-- MySQL database through Pomelo Entity Framework Core provider
+- Microsoft SQL Server database through Entity Framework Core
 
 ## Requirements
 
 - .NET 8 SDK
-- MySQL Server 8+
+- Microsoft SQL Server (including SQL Server Express)
 - Any editor, including Visual Studio Code
-- Optional: MySQL Workbench
+- SQL Server Management Studio (SSMS)
 
 ## Setup
 
 1. Install the .NET 8 SDK.
-2. Install MySQL Server and make sure the MySQL service is running.
-3. Open `appsettings.json`.
-4. Update the connection string:
+2. Install SQL Server and make sure the SQL Server service is running.
+3. In SSMS, connect to your SQL Server instance, open `sql/hospital-admin.sql`, and execute the script. It creates the `hospital_management` database and its six tables.
+4. Update the `DefaultConnection` value in `appsettings.json` to point to your SQL Server instance.
 
 ```json
-"DefaultConnection": "server=localhost;port=3306;database=hospital_management;user=root;password=your_mysql_password;"
+"DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=hospital_management;Trusted_Connection=True;TrustServerCertificate=True"
 ```
 
 5. Open a terminal in the project folder.
-6. Restore packages:
-
-```bash
-dotnet restore
-```
-
-7. Run the application:
+6. Run the application:
 
 ```bash
 dotnet run
 ```
 
-8. Open the HTTPS or HTTP URL shown in the terminal.
+7. Open the HTTPS or HTTP URL shown in the terminal.
 
-The application creates the database and initial tables automatically using `EnsureCreated()`.
+On first run, the application seeds the hospital administrator and initial departments. If the database and tables are not created manually, the application can create them with `EnsureCreated()`.
 
 ## Demo login
 
@@ -60,7 +54,7 @@ Change the seeded password and implement a password-management screen before pro
 - Replace the demo seed password.
 - Use ASP.NET Core Identity for a production-grade authentication system.
 - Add authorization policies and audit logging.
-- Use EF Core migrations instead of `EnsureCreated()`.
+- Use EF Core migrations instead of `EnsureCreated()` for ongoing schema changes.
 - Store secrets in environment variables or a secret manager.
 - Add server-side validation, logging, backups, and HTTPS.
 - Add pagination for large tables.

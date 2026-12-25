@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HospitalManagement.Models;
 
@@ -7,28 +6,48 @@ public class Doctor
 {
     public int DoctorId { get; set; }
 
-    [Required, StringLength(120)]
-    public string FullName { get; set; } = string.Empty;
-
     [Required]
+    [Display(Name = "Department")]
     public int DepartmentId { get; set; }
-
     public Department? Department { get; set; }
 
-    [Required, StringLength(120)]
+    [Required, StringLength(100)]
+    [Display(Name = "Doctor name")]
+    public string DoctorName { get; set; } = string.Empty;
+
+    [Required, StringLength(20)]
+    public string Gender { get; set; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Qualification { get; set; } = string.Empty;
 
-    [Range(0, 60)]
-    public int ExperienceYears { get; set; }
+    [Required, StringLength(100)]
+    public string Specialization { get; set; } = string.Empty;
 
-    [Range(0, 1000000)]
-    public decimal ConsultationFee { get; set; }
+    [Range(0, 80)]
+    public int Experience { get; set; }
 
-    public bool IsAvailable { get; set; } = true;
+    [Required, StringLength(10)]
+    [Display(Name = "Consultation fee")]
+    public string ConsultationFee { get; set; } = string.Empty;
 
-    [StringLength(20)]
-    public string? Phone { get; set; }
+    [Required, StringLength(20), Phone]
+    public string Phone { get; set; } = string.Empty;
 
-    [StringLength(120), EmailAddress]
-    public string? Email { get; set; }
+    [Required, StringLength(100), EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [StringLength(100)]
+    [Display(Name = "Available details")]
+    public string? AvailableDetails { get; set; }
+
+    [StringLength(100)]
+    [Display(Name = "Available time")]
+    public string? AvailableTime { get; set; }
+
+    [Required, StringLength(50)]
+    public string Username { get; set; } = string.Empty;
+
+    [Required, StringLength(50)]
+    public string Password { get; set; } = string.Empty;
 }

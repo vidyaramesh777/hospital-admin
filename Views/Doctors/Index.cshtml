@@ -1,44 +1,12 @@
 @model IEnumerable<Doctor>
-@{
-    ViewData["Title"] = "Doctors";
-}
-
+@{ ViewData["Title"] = "Doctors"; }
 <div class="page-toolbar">
-    <form method="get" class="search-form">
-        <input name="search" value="@ViewBag.Search" placeholder="Search doctors..." />
-        <button class="button secondary" type="submit">Search</button>
-    </form>
-    <a class="button primary" asp-action="Create">Add doctor</a>
+<form method="get" class="search-form"><input name="search" value="@ViewBag.Search" placeholder="Search doctors..." /><button class="button secondary" type="submit">Search</button></form>
+<a class="button primary" asp-action="Create">Add doctor</a>
 </div>
-
-<section class="content-card">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Doctor</th>
-                    <th>Department</th>
-                    <th>Qualification</th>
-                    <th>Experience</th>
-                    <th>Fee</th>
-                    <th>Availability</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach (var doctor in Model)
-            {
-                <tr>
-                    <td><strong>@doctor.FullName</strong><small class="table-subtext">@doctor.Email</small></td>
-                    <td>@doctor.Department?.Name</td>
-                    <td>@doctor.Qualification</td>
-                    <td>@doctor.ExperienceYears years</td>
-                    <td>@doctor.ConsultationFee.ToString("C")</td>
-                    <td><span class="status @(doctor.IsAvailable ? "available" : "unavailable")">@(doctor.IsAvailable ? "Available" : "Unavailable")</span></td>
-                    <td><a class="table-link" asp-action="Edit" asp-route-id="@doctor.DoctorId">Edit</a></td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
-</section>
+<section class="content-card"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Department</th><th>Gender</th><th>Qualification</th><th>Specialization</th><th>Experience</th><th>Fee</th><th>Phone</th><th>Email</th><th></th></tr></thead><tbody>
+@foreach (var doctor in Model)
+{
+<tr><td><strong>@doctor.DoctorName</strong></td><td>@doctor.Department?.DepartmentName</td><td>@doctor.Gender</td><td>@doctor.Qualification</td><td>@doctor.Specialization</td><td>@doctor.Experience years</td><td>@doctor.ConsultationFee</td><td>@doctor.Phone</td><td>@doctor.Email</td><td><a class="table-link" asp-action="Edit" asp-route-id="@doctor.DoctorId">Edit</a></td></tr>
+}
+</tbody></table></div></section>

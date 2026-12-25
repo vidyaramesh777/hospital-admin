@@ -18,18 +18,20 @@ public class DashboardController : Controller
     public async Task<IActionResult> Index()
     {
         ViewBag.DoctorCount = await _db.Doctors.CountAsync();
-        ViewBag.StaffCount = await _db.StaffMembers.CountAsync(x => x.IsActive);
-        ViewBag.BookingCount = await _db.Bookings.CountAsync();
-        ViewBag.AvailableDoctorCount = await _db.Doctors.CountAsync(x => x.IsAvailable);
+        ViewBag.PatientCount = await _db.Patients.CountAsync();
+        ViewBag.AppointmentCount = await _db.Appointments.CountAsync();
+        ViewBag.PrescriptionCount = await _db.Prescriptions.CountAsync();
+        ViewBag.DepartmentCount = await _db.Departments.CountAsync();
 
-        var upcomingBookings = await _db.Bookings
+        var upcomingAppointments = await _db.Appointments
             .Include(x => x.Doctor)
             .Include(x => x.Department)
+            .Include(x => x.Patient)
             .Where(x => x.AppointmentDate >= DateTime.Now)
             .OrderBy(x => x.AppointmentDate)
             .Take(5)
             .ToListAsync();
 
-        return View(upcomingBookings);
+        return View(upcomingAppointments);
     }
 }

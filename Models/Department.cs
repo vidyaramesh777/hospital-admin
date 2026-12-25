@@ -5,10 +5,8 @@ namespace HospitalManagement.Models;
 public class Department
 {
     public int DepartmentId { get; set; }
-
-    [Required, StringLength(100)]
-    public string Name { get; set; } = string.Empty;
-
-    [StringLength(500)]
+    [Required, StringLength(100), Display(Name = "Department name")]
+    public string DepartmentName { get; set; } = string.Empty;
+    [StringLength(1000)]
     public string? Description { get; set; }
 }

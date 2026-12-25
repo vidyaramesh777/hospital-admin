@@ -1,64 +1,23 @@
-@model DoctorViewModel
-@{
-    ViewData["Title"] = "Edit doctor";
-}
-
+@model Doctor
+@{ ViewData["Title"] = "Edit doctor"; }
 <section class="content-card form-card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">Doctor management</p>
-            <h2>Update doctor</h2>
-        </div>
-    </div>
-
-    <form asp-action="Edit" method="post" class="form-grid">
-        @Html.AntiForgeryToken()
-        <input asp-for="DoctorId" type="hidden" />
-        <div asp-validation-summary="ModelOnly" class="validation-summary full-span"></div>
-
-        <div class="form-field">
-            <label asp-for="FullName"></label>
-            <input asp-for="FullName" />
-            <span asp-validation-for="FullName"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="DepartmentId"></label>
-            <select asp-for="DepartmentId" asp-items="Model.Departments"></select>
-            <span asp-validation-for="DepartmentId"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="Qualification"></label>
-            <input asp-for="Qualification" />
-            <span asp-validation-for="Qualification"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="ExperienceYears"></label>
-            <input asp-for="ExperienceYears" type="number" min="0" />
-            <span asp-validation-for="ExperienceYears"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="ConsultationFee"></label>
-            <input asp-for="ConsultationFee" type="number" step="0.01" min="0" />
-            <span asp-validation-for="ConsultationFee"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="Phone"></label>
-            <input asp-for="Phone" />
-            <span asp-validation-for="Phone"></span>
-        </div>
-        <div class="form-field">
-            <label asp-for="Email"></label>
-            <input asp-for="Email" type="email" />
-            <span asp-validation-for="Email"></span>
-        </div>
-        <div class="form-field checkbox-field">
-            <input asp-for="IsAvailable" />
-            <label asp-for="IsAvailable"></label>
-        </div>
-
-        <div class="form-actions full-span">
-            <a class="button secondary" asp-action="Index">Cancel</a>
-            <button class="button primary" type="submit">Update doctor</button>
-        </div>
-    </form>
+<form asp-action="Edit" method="post" class="form-grid">
+@Html.AntiForgeryToken()
+<input asp-for="DoctorId" type="hidden" />
+<div asp-validation-summary="ModelOnly" class="validation-summary full-span"></div>
+<div class="form-field"><label asp-for="DoctorName"></label><input asp-for="DoctorName" /><span asp-validation-for="DoctorName"></span></div>
+<div class="form-field"><label asp-for="DepartmentId"></label><select asp-for="DepartmentId" asp-items="ViewBag.Departments"></select><span asp-validation-for="DepartmentId"></span></div>
+<div class="form-field"><label asp-for="Gender"></label><select asp-for="Gender"><option>Male</option><option>Female</option><option>Other</option></select><span asp-validation-for="Gender"></span></div>
+<div class="form-field"><label asp-for="Qualification"></label><input asp-for="Qualification" /><span asp-validation-for="Qualification"></span></div>
+<div class="form-field"><label asp-for="Specialization"></label><input asp-for="Specialization" /><span asp-validation-for="Specialization"></span></div>
+<div class="form-field"><label asp-for="Experience"></label><input asp-for="Experience" type="number" min="0" max="80" /><span asp-validation-for="Experience"></span></div>
+<div class="form-field"><label asp-for="ConsultationFee"></label><input asp-for="ConsultationFee" /><span asp-validation-for="ConsultationFee"></span></div>
+<div class="form-field"><label asp-for="Phone"></label><input asp-for="Phone" /><span asp-validation-for="Phone"></span></div>
+<div class="form-field"><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email"></span></div>
+<div class="form-field"><label asp-for="AvailableDetails"></label><input asp-for="AvailableDetails" /></div>
+<div class="form-field"><label asp-for="AvailableTime"></label><input asp-for="AvailableTime" /></div>
+<div class="form-field"><label asp-for="Username"></label><input asp-for="Username" /><span asp-validation-for="Username"></span></div>
+<div class="form-field"><label asp-for="Password"></label><input asp-for="Password" type="password" /><span asp-validation-for="Password"></span></div>
+<div class="form-actions full-span"><a class="button secondary" asp-action="Index">Cancel</a><button class="button primary" type="submit">Update doctor</button></div>
+</form>
 </section>

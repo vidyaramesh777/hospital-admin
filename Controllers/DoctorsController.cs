@@ -1,7 +1,6 @@
 using HospitalManagement.Data;
 using HospitalManagement.Filters;
 using HospitalManagement.Models;
-using HospitalManagement.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -25,41 +24,34 @@ public class DoctorsController : Controller
         if (!string.IsNullOrWhiteSpace(search))
         {
             query = query.Where(x =>
-                x.FullName.Contains(search) ||
+                x.DoctorName.Contains(search) ||
                 x.Qualification.Contains(search) ||
-                (x.Department != null && x.Department.Name.Contains(search)));
+                x.Specialization.Contains(search) ||
+                (x.Department != null && x.Department.DepartmentName.Contains(search)));
         }
 
         ViewBag.Search = search;
-        return View(await query.OrderBy(x => x.FullName).ToListAsync());
+        return View(await query.OrderBy(x => x.DoctorName).ToListAsync());
     }
 
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        return View(await BuildViewModelAsync(new DoctorViewModel()));
+        await LoadDepartmentsAsync();
+        return View(new Doctor());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(DoctorViewModel model)
+    public async Task<IActionResult> Create(Doctor model)
     {
         if (!ModelState.IsValid)
-            return View(await BuildViewModelAsync(model));
-
-        var doctor = new Doctor
         {
-            FullName = model.FullName,
-            DepartmentId = model.DepartmentId,
-            Qualification = model.Qualification,
-            ExperienceYears = model.ExperienceYears,
-            ConsultationFee = model.ConsultationFee,
-            IsAvailable = model.IsAvailable,
-            Phone = model.Phone,
-            Email = model.Email
-        };
+            await LoadDepartmentsAsync();
+            return View(model);
+        }
 
-        _db.Doctors.Add(doctor);
+        _db.Doctors.Add(model);
         await _db.SaveChangesAsync();
 
         TempData["Success"] = "Doctor added successfully.";
@@ -73,41 +65,38 @@ public class DoctorsController : Controller
         if (doctor is null)
             return NotFound();
 
-        var model = new DoctorViewModel
-        {
-            DoctorId = doctor.DoctorId,
-            FullName = doctor.FullName,
-            DepartmentId = doctor.DepartmentId,
-            Qualification = doctor.Qualification,
-            ExperienceYears = doctor.ExperienceYears,
-            ConsultationFee = doctor.ConsultationFee,
-            IsAvailable = doctor.IsAvailable,
-            Phone = doctor.Phone,
-            Email = doctor.Email
-        };
-
-        return View(await BuildViewModelAsync(model));
+        await LoadDepartmentsAsync();
+        return View(doctor);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(DoctorViewModel model)
+    public async Task<IActionResult> Edit(Doctor model)
     {
         if (!ModelState.IsValid)
-            return View(await BuildViewModelAsync(model));
+        {
+            await LoadDepartmentsAsync();
+            return View(model);
+        }
 
         var doctor = await _db.Doctors.FindAsync(model.DoctorId);
         if (doctor is null)
             return NotFound();
 
-        doctor.FullName = model.FullName;
         doctor.DepartmentId = model.DepartmentId;
+        doctor.DoctorName = model.DoctorName;
+        doctor.Gender = model.Gender;
         doctor.Qualification = model.Qualification;
-        doctor.ExperienceYears = model.ExperienceYears;
+        doctor.Specialization = model.Specialization;
+        doctor.Experience = model.Experience;
         doctor.ConsultationFee = model.ConsultationFee;
-        doctor.IsAvailable = model.IsAvailable;
         doctor.Phone = model.Phone;
         doctor.Email = model.Email;
+        doctor.AvailableDetails = model.AvailableDetails;
+        doctor.AvailableTime = model.AvailableTime;
+        doctor.DepartmentId = model.DepartmentId;
+        doctor.Username = model.Username;
+        doctor.Password = model.Password;
 
         await _db.SaveChangesAsync();
 
@@ -115,17 +104,15 @@ public class DoctorsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private async Task<DoctorViewModel> BuildViewModelAsync(DoctorViewModel model)
+    private async Task LoadDepartmentsAsync()
     {
-        model.Departments = await _db.Departments
-            .OrderBy(x => x.Name)
+        ViewBag.Departments = await _db.Departments
+            .OrderBy(x => x.DepartmentName)
             .Select(x => new SelectListItem
             {
                 Value = x.DepartmentId.ToString(),
-                Text = x.Name
+                Text = x.DepartmentName
             })
             .ToListAsync();
-
-        return model;
     }
 }
