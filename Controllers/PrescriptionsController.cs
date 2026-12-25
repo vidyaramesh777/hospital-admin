@@ -28,6 +28,14 @@ public class PrescriptionsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Prescription model)
     {
+        var appointment = await _db.Appointments.FindAsync(model.AppointmentId);
+        if (appointment is null)
+            ModelState.AddModelError(nameof(model.AppointmentId), "Select a valid appointment.");
+        else
+        {
+            model.PatientId = appointment.PatientId;
+            model.DoctorId = appointment.DoctorId;
+        }
         if (!ModelState.IsValid)
         {
             await LoadOptionsAsync();
@@ -42,7 +50,5 @@ public class PrescriptionsController : Controller
     private async Task LoadOptionsAsync()
     {
         ViewBag.Appointments = new SelectList(await _db.Appointments.OrderByDescending(x => x.AppointmentId).ToListAsync(), "AppointmentId", "AppointmentId");
-        ViewBag.Patients = new SelectList(await _db.Patients.OrderBy(x => x.PatientName).ToListAsync(), "PatientId", "PatientName");
-        ViewBag.Doctors = new SelectList(await _db.Doctors.OrderBy(x => x.DoctorName).ToListAsync(), "DoctorId", "DoctorName");
     }
 }

@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("MySQL connection string is missing.");
+    ?? throw new InvalidOperationException("SQL Server connection string 'DefaultConnection' is missing.");
 
 builder.Services.AddDbContext<HospitalDbContext>(options =>
     options.UseSqlServer(connectionString));

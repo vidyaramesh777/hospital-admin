@@ -16,6 +16,7 @@ public class HospitalDbContext : DbContext
     public DbSet<Patient> Patients => Set<Patient>();
     public DbSet<Appointment> Appointments => Set<Appointment>();
     public DbSet<Prescription> Prescriptions => Set<Prescription>();
+    public DbSet<Staff> Staff => Set<Staff>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,8 +38,13 @@ public class HospitalDbContext : DbContext
         {
             entity.ToTable("department");
             entity.Property(e => e.DepartmentId).HasColumnName("department_id");
+            entity.Property(e => e.HospitalId).HasColumnName("hospital_id");
             entity.Property(e => e.DepartmentName).HasColumnName("department_name");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.HasOne(e => e.Hospital)
+                .WithMany()
+                .HasForeignKey(e => e.HospitalId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<Doctor>(entity =>
@@ -83,6 +89,7 @@ public class HospitalDbContext : DbContext
         {
             entity.ToTable("appointment");
             entity.Property(e => e.AppointmentId).HasColumnName("appointment_id");
+            entity.Property(e => e.HospitalId).HasColumnName("hospital_id");
             entity.Property(e => e.PatientId).HasColumnName("patient_id");
             entity.Property(e => e.DepartmentId).HasColumnName("department_id");
             entity.Property(e => e.DoctorId).HasColumnName("doctor_id");
@@ -93,6 +100,10 @@ public class HospitalDbContext : DbContext
             entity.HasOne(e => e.Patient)
                 .WithMany()
                 .HasForeignKey(e => e.PatientId)
+                .OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(e => e.Hospital)
+                .WithMany()
+                .HasForeignKey(e => e.HospitalId)
                 .OnDelete(DeleteBehavior.NoAction);
             entity.HasOne(e => e.Department)
                 .WithMany()
@@ -115,6 +126,7 @@ public class HospitalDbContext : DbContext
             entity.Property(e => e.Medicines).HasColumnName("medicines");
             entity.Property(e => e.Dosage).HasColumnName("dosage");
             entity.Property(e => e.LaboratoryTests).HasColumnName("laboratory_tests");
+            entity.Property(e => e.Recommendations).HasColumnName("recommendations");
             entity.Property(e => e.PrescriptionDate).HasColumnName("prescription_date");
             entity.HasOne(e => e.Appointment)
                 .WithMany()
@@ -127,6 +139,23 @@ public class HospitalDbContext : DbContext
             entity.HasOne(e => e.Doctor)
                 .WithMany()
                 .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<Staff>(entity =>
+        {
+            entity.ToTable("staff");
+            entity.Property(e => e.StaffId).HasColumnName("staff_id");
+            entity.Property(e => e.HospitalId).HasColumnName("hospital_id");
+            entity.Property(e => e.StaffName).HasColumnName("staff_name");
+            entity.Property(e => e.Role).HasColumnName("role");
+            entity.Property(e => e.Phone).HasColumnName("phone");
+            entity.Property(e => e.Email).HasColumnName("email");
+            entity.Property(e => e.Username).HasColumnName("username");
+            entity.Property(e => e.Password).HasColumnName("password");
+            entity.HasOne(e => e.Hospital)
+                .WithMany()
+                .HasForeignKey(e => e.HospitalId)
                 .OnDelete(DeleteBehavior.NoAction);
         });
     }

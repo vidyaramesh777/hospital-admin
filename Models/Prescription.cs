@@ -22,6 +22,8 @@ public class Prescription
     public string Dosage { get; set; } = string.Empty;
     [StringLength(1000), Display(Name = "Laboratory tests")]
     public string? LaboratoryTests { get; set; }
+    [Display(Name = "Recommendations")]
+    public string? Recommendations { get; set; }
     [DataType(DataType.DateTime), Display(Name = "Prescription date")]
     public DateTime PrescriptionDate { get; set; } = DateTime.Now;
 }

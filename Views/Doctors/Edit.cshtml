@@ -17,7 +17,7 @@
 <div class="form-field"><label asp-for="AvailableDetails"></label><input asp-for="AvailableDetails" /></div>
 <div class="form-field"><label asp-for="AvailableTime"></label><input asp-for="AvailableTime" /></div>
 <div class="form-field"><label asp-for="Username"></label><input asp-for="Username" /><span asp-validation-for="Username"></span></div>
-<div class="form-field"><label asp-for="Password"></label><input asp-for="Password" type="password" /><span asp-validation-for="Password"></span></div>
+<div class="form-field"><label asp-for="Password"></label><input asp-for="Password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password" /><span asp-validation-for="Password"></span></div>
 <div class="form-actions full-span"><a class="button secondary" asp-action="Index">Cancel</a><button class="button primary" type="submit">Update doctor</button></div>
 </form>
 </section>

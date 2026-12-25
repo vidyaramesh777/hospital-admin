@@ -21,6 +21,6 @@ public class Patient
     public string BloodGroup { get; set; } = string.Empty;
     [Required, StringLength(50)]
     public string Username { get; set; } = string.Empty;
-    [Required, StringLength(50)]
+    [StringLength(255)]
     public string Password { get; set; } = string.Empty;
 }

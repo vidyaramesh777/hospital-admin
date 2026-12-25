@@ -5,6 +5,9 @@ namespace HospitalManagement.Models;
 public class Appointment
 {
     public int AppointmentId { get; set; }
+    [Required, Display(Name = "Hospital")]
+    public int HospitalId { get; set; }
+    public Hospital? Hospital { get; set; }
     [Required, Display(Name = "Patient")]
     public int PatientId { get; set; }
     public Patient? Patient { get; set; }

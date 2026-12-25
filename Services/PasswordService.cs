@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text;
 
 namespace HospitalManagement.Services;
 
@@ -25,18 +26,35 @@ public class PasswordService : IPasswordService
     {
         var parts = storedHash.Split('.');
         if (parts.Length != 3 || !int.TryParse(parts[0], out var iterations))
+        {
+            return CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(password),
+                Encoding.UTF8.GetBytes(storedHash));
+        }
+
+        try
+        {
+            var salt = Convert.FromBase64String(parts[1]);
+            var expectedKey = Convert.FromBase64String(parts[2]);
+            if (salt.Length != SaltSize || expectedKey.Length != KeySize ||
+                iterations < 10_000 || iterations > 1_000_000)
+                return false;
+
+            var actualKey = Rfc2898DeriveBytes.Pbkdf2(
+                password,
+                salt,
+                iterations,
+                HashAlgorithmName.SHA256,
+                expectedKey.Length);
+
+            return CryptographicOperations.FixedTimeEquals(actualKey, expectedKey);
+        }
+        catch (FormatException)
+        {
             return false;
-
-        var salt = Convert.FromBase64String(parts[1]);
-        var expectedKey = Convert.FromBase64String(parts[2]);
-
-        var actualKey = Rfc2898DeriveBytes.Pbkdf2(
-            password,
-            salt,
-            iterations,
-            HashAlgorithmName.SHA256,
-            expectedKey.Length);
-
-        return CryptographicOperations.FixedTimeEquals(actualKey, expectedKey);
+        }
     }
+
+    public bool IsHashed(string value) =>
+        value.StartsWith($"{Iterations}.", StringComparison.Ordinal);
 }

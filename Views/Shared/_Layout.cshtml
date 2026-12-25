@@ -3,27 +3,47 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - MediCare Admin</title>
+    <title>@ViewData["Title"] - MediCare</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <div class="app-shell">
-        @if (Context.Session.GetString("AdminUsername") is not null)
+        @if (Context.Session.GetString("Role") is string role)
         {
             <aside class="sidebar">
-                <a class="brand" asp-controller="Dashboard" asp-action="Index">
+                <a class="brand" asp-controller="@(role == "Admin" ? "Dashboard" : role == "Doctor" ? "DoctorPortal" : "PatientPortal")" asp-action="@(role == "Patient" ? "Appointments" : "Index")">
                     <span class="brand-mark">+</span>
-                    <span>MediCare <small>Admin</small></span>
+                    <span>MediCare <small>@role</small></span>
                 </a>
 
                 <nav class="main-nav">
-                    <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
-                    <a asp-controller="Hospitals" asp-action="Index">Hospitals</a>
-                    <a asp-controller="Departments" asp-action="Index">Departments</a>
-                    <a asp-controller="Doctors" asp-action="Index">Doctors</a>
-                    <a asp-controller="Patients" asp-action="Index">Patients</a>
-                    <a asp-controller="Appointments" asp-action="Index">Appointments</a>
-                    <a asp-controller="Prescriptions" asp-action="Index">Prescriptions</a>
+                    @if (role == "Admin")
+                    {
+                        <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                        <a asp-controller="Hospitals" asp-action="Index">Hospitals</a>
+                        <a asp-controller="Departments" asp-action="Index">Departments</a>
+                        <a asp-controller="Doctors" asp-action="Index">Doctors</a>
+                        <a asp-controller="Patients" asp-action="Index">Patients</a>
+                        <a asp-controller="Appointments" asp-action="Index">Appointments</a>
+                        <a asp-controller="Prescriptions" asp-action="Index">Prescriptions</a>
+                        <a asp-controller="Staff" asp-action="Index">Staff</a>
+                    }
+                    else if (role == "Doctor")
+                    {
+                        <a asp-controller="DoctorPortal" asp-action="Index">Bookings</a>
+                        <a asp-controller="DoctorPortal" asp-action="SearchPatients">Search patients</a>
+                        <a asp-controller="DoctorPortal" asp-action="Prescriptions">Prescriptions</a>
+                        <a asp-controller="DoctorPortal" asp-action="ChangePassword">Change password</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Public" asp-action="Hospitals">Hospitals</a>
+                        <a asp-controller="Public" asp-action="Departments">Departments</a>
+                        <a asp-controller="Public" asp-action="Doctors">Doctors</a>
+                        <a asp-controller="PatientPortal" asp-action="Appointments">My appointments</a>
+                        <a asp-controller="PatientPortal" asp-action="Prescriptions">My prescriptions</a>
+                        <a asp-controller="PatientPortal" asp-action="Book">Book appointment</a>
+                    }
                 </nav>
 
                 <div class="sidebar-footer">
@@ -36,21 +56,32 @@
         }
 
         <main class="main-content">
-            @if (Context.Session.GetString("AdminUsername") is not null)
+            @if (Context.Session.GetString("Role") is string currentRole)
             {
                 <header class="topbar">
                     <div>
-                        <p class="eyebrow">Hospital administration</p>
+                        <p class="eyebrow">@currentRole portal</p>
                         <h1>@ViewData["Title"]</h1>
                     </div>
                     <div class="admin-chip">
-                        <span class="avatar">A</span>
-                        <span>@Context.Session.GetString("AdminName")</span>
+                        <span class="avatar">@Context.Session.GetString("DisplayName")?.Substring(0, 1)</span>
+                        <span>@Context.Session.GetString("DisplayName")</span>
                     </div>
                 </header>
             }
 
             <div class="page-content">
+                @if (Context.Session.GetString("Role") is null)
+                {
+                    <nav class="public-nav">
+                        <a asp-controller="Public" asp-action="Hospitals">Hospitals</a>
+                        <a asp-controller="Public" asp-action="Departments">Departments</a>
+                        <a asp-controller="Public" asp-action="Doctors">Doctors</a>
+                        <a asp-controller="Account" asp-action="PatientLogin">Patient login</a>
+                        <a asp-controller="Account" asp-action="DoctorLogin">Doctor login</a>
+                        <a asp-controller="Account" asp-action="Login">Administrator</a>
+                    </nav>
+                }
                 @if (TempData["Success"] is not null)
                 {
                     <div class="alert success">@TempData["Success"]</div>
